@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - Buyurtmani rasmiylashtirish</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-10">
+    <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md">
+        <h2 class="text-2xl font-bold mb-6">Sizning savatingiz</h2>
+
+        <table class="w-full text-left mb-6">
+            <thead>
+                <tr class="border-bottom">
+                    <th class="py-2">Mahsulot</th>
+                    <th class="py-2">Narxi</th>
+                    <th class="py-2">Soni</th>
+                    <th class="py-2">Jami</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr class="border-t">
+                    <td class="py-4">{{ item.product.name }}</td>
+                    <td class="py-4">${{ item.product.price }}</td>
+                    <td class="py-4">{{ item.quantity }}</td>
+                    <td class="py-4">${{ item.get_total }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="flex justify-between items-center border-t pt-4">
+            <div class="text-xl font-bold">
+                Jami: ${{ order.get_cart_total }} ({{ order.get_cart_items }} ta mahsulot)
+            </div>
+
+            <form action="{% url 'payment' %}" method="POST">
+                {% csrf_token %}
+                <button type="submit" class="bg-indigo-600 text-white px-6 py-3 rounded-md hover:bg-indigo-700 transition">
+                    Stripe orqali to'lov qilish
+                </button>
+            </form>
+        </div>
+
+        <div class="mt-6 text-blue-600">
+            <a href="{% url 'index' %}">← Xaridni davom ettirish</a>
+        </div>
+    </div>
+</body>
+</html>

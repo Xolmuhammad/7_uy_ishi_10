@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>To'lov bekor qilindi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-red-50 h-screen flex items-center justify-center">
+    <div class="text-center bg-white p-10 rounded-xl shadow-lg">
+        <div class="text-red-500 text-6xl mb-4">✖</div>
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">To'lov bekor qilindi</h1>
+        <p class="text-gray-600 mb-6">Xarid jarayoni to'xtatildi. Savatingiz saqlanib qolgan.</p>
+        <a href="{% url 'checkout' %}" class="bg-red-500 text-white px-6 py-2 rounded-full hover:bg-red-600 transition">
+            Checkoutga qaytish
+        </a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<nav class="fixed w-full z-40 glass top-0 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.location.href='/'">
+                <div class="w-10 h-10 rounded-full bg-primary-500 flex items-center justify-center text-white text-xl font-bold">
+                    <i class="fas fa-hamburger"></i>
+                </div>
+                <span class="font-bold text-2xl tracking-tight text-white">Burger<span class="text-primary-500">House</span></span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="{% url 'home' %}" class="text-gray-300 hover:text-white font-medium transition">Asosiy</a>
+                <a href="{% url 'about' %}" class="text-gray-300 hover:text-white font-medium transition">Biz haqimizda</a>
+                <a href="/#menu" class="text-gray-300 hover:text-white font-medium transition">Menu</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="{% url 'cart' %}" class="relative text-gray-300 hover:text-primary-500 transition group">
+                    <i class="fas fa-shopping-cart text-xl group-hover:scale-110 transition"></i>
+                    <span id="cart-icon-badge" class="absolute -top-2 -right-2 bg-primary-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                </a>
+                <a href="{% url 'login' %}" class="text-gray-300 hover:text-white font-medium transition">Kirish</a>
+                <a href="{% url 'register' %}" class="bg-primary-500 hover:bg-primary-600 text-white px-5 py-2.5 rounded-full font-medium transition shadow-lg shadow-primary-500/30">Ro'yxatdan o'tish</a>
+            </div>
+        </div>
+    </div>
+</nav>
